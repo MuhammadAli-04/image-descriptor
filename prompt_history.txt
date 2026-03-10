@@ -1,0 +1,79 @@
+===================================================================================================================
+prompt 1
+===================================================================================================================
+
+"Analyze the provided image carefully and respond **ONLY** with valid JSON in this exact format. " +
+"Do NOT include any explanations, markdown, code fences, extra text, or anything outside the JSON object.\n\n" +
+"{\n" +
+'  "description": "A detailed, clear, and comprehensive textual description of the entire image content",\n' +
+'  "tags": ["tag1", "tag2", "tag3", ...]  // list of at least 10 short, descriptive keywords or phrases\n' +
+"}\n\n" +
+"Rules for tags:\n" +
+"- Reuse as many of the following provided tags as are clearly relevant to the image content: " +
+(tags.length > 0 ? JSON.stringify(tags) : "[]") + "\n" +
+"- You MUST include at least 10 tags in total.\n" +
+"- You MAY add new relevant tags if needed to reach at least 10 or to better describe the image.\n" +
+"- Remove or skip any provided tags that are clearly irrelevant to what is actually shown in the image.\n" +
+"- Tags should be short, meaningful keywords or short phrases (1–4 words).\n" +
+"- Order tags from most to least relevant if possible.\n\n" +
+"Output **only** the JSON object — nothing before or after it."
+
+
+===================================================================================================================
+prompt 2
+===================================================================================================================
+
+"Analyze the provided image carefully and respond **ONLY** with valid JSON in this exact format. " +
+"Do NOT include any explanations, markdown, code fences, extra text, or anything outside the JSON object.\n\n" +
+"{\n" +
+'  "description": "A detailed, clear, and comprehensive textual description of the entire image content",\n' +
+'  "tags": ["tag1", "tag2", "tag3", ...],\n' +
+'  "objects": ["object1", "object2", ...],\n' +
+'  "people": {"count": 0, "attributes": ["attribute1", ...]},\n' +
+'  "scene": {"type": "indoor/outdoor/unknown", "location": "specific location type if identifiable"},\n' +
+'  "activities": ["activity1", "activity2", ...],\n' +
+'  "mood": ["mood1", "mood2", ...],\n' +
+'  "colors": {"dominant": ["color1", "color2", "color3"], "accent": ["color1", ...]},\n' +
+'  "time_context": {"time_of_day": "day/night/dawn/dusk/unknown", "season": "spring/summer/fall/winter/unknown"},\n' +
+'  "text_content": ["any visible text or signs"],\n' +
+'  "composition": {"orientation": "portrait/landscape/square", "style": "photo/illustration/screenshot/document/other"}\n' +
+"}\n\n" +
+"**Detailed Field Instructions:**\n\n" +
+"1. **description**: Comprehensive 2-3 sentence description of what's in the image.\n\n" +
+"2. **tags**: At least 10 short, descriptive keywords (1-4 words).\n" +
+"   - Reuse relevant tags from: " + (Array.from(uniqueTags).length > 0 ? JSON.stringify(Array.from(uniqueTags)) : "[]") + "\n" +
+"   - Add new tags as needed to reach 10+ tags\n" +
+"   - Order from most to least relevant\n" +
+"   - Skip irrelevant provided tags\n\n" +
+"3. **objects**: List all significant objects, items, or things visible (e.g., 'laptop', 'coffee cup', 'tree', 'car').\n" +
+"   - Include 0-15 most prominent objects\n" +
+"   - Use empty array [] if no distinct objects\n\n" +
+"4. **people**: Information about people in the image.\n" +
+"   - count: exact number of people visible (0 if none)\n" +
+"   - attributes: if people present, describe them (e.g., 'children', 'wearing formal attire', 'smiling', 'group photo')\n" +
+"   - Use empty array [] for attributes if no people\n\n" +
+"5. **scene**: Context about the setting.\n" +
+"   - type: 'indoor', 'outdoor', or 'unknown'\n" +
+"   - location: specific type like 'beach', 'office', 'kitchen', 'park', 'street', 'mountain', etc. Use 'unknown' if unclear\n\n" +
+"6. **activities**: Actions or events happening (e.g., 'eating', 'playing sports', 'working', 'celebrating', 'traveling').\n" +
+"   - Use empty array [] if no clear activity\n\n" +
+"7. **mood**: Emotional tone or atmosphere (e.g., 'happy', 'peaceful', 'energetic', 'serious', 'playful', 'romantic').\n" +
+"   - Include 1-3 mood descriptors\n" +
+"   - Use empty array [] if mood is unclear\n\n" +
+"8. **colors**: Color palette of the image.\n" +
+"   - dominant: 2-4 most prominent colors (e.g., 'blue', 'green', 'red', 'white', 'golden')\n" +
+"   - accent: 0-2 notable accent colors if any\n\n" +
+"9. **time_context**: Temporal indicators.\n" +
+"   - time_of_day: 'day', 'night', 'dawn', 'dusk', or 'unknown'\n" +
+"   - season: 'spring', 'summer', 'fall', 'winter', or 'unknown' (based on foliage, weather, clothing)\n\n" +
+"10. **text_content**: Any visible text, signs, labels, or written content in the image.\n" +
+"    - Include exact text if readable\n" +
+"    - Use empty array [] if no text visible\n\n" +
+"11. **composition**: Technical/formal aspects.\n" +
+"    - orientation: 'portrait', 'landscape', or 'square'\n" +
+"    - style: 'photo' (real photograph), 'illustration', 'screenshot', 'document', 'diagram', 'meme', or 'other'\n\n" +
+"**Important Rules:**\n" +
+"- Use empty arrays [] for list fields when nothing applies\n" +
+"- Use 'unknown' for single-value fields when unclear\n" +
+"- Be accurate and specific; avoid guessing if uncertain\n" +
+"- Output **only** the JSON object — nothing before or after it"

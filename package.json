@@ -1,0 +1,24 @@
+{
+  "name": "image-descriptor",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon --ignore input/ --ignore cron-input/ --ignore cron-output/ index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@chroma-core/ollama": "^0.1.8",
+    "chromadb": "^3.2.2",
+    "dotenv": "^17.2.3",
+    "node-cron": "^4.2.1",
+    "node-fetch": "^3.3.2",
+    "nodemon": "^3.1.11",
+    "ollama": "^0.6.3",
+    "undici": "^7.19.2"
+  }
+}

@@ -1,0 +1,10 @@
+cron-input/
+cron-output/
+input/
+database/
+node_modules/
+dist/
+
+
+
+.env
